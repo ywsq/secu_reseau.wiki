@@ -83,3 +83,33 @@ On peut voir que le nombre d'entrée a explosé.
 # Type d’attaque réalisé
 
 Une attaque de déni de service sur la table CAM du commutateur (souvent appelée CAM table overflow / MAC address flooding) qui conduit à un comportement de hub et permet la capture passive de trafic unicast au sein du VLAN.
+
+# Contre-mesures
+
+Mesure principale : ``port-security`` sur les ports d’accès, en limitant le nombre d’adresses MAC apprenables et en définissant une action en cas de dépassement.
+
+Sur SW1, je désactive l’attaque (Ctrl+C sur RED-01), puis j'applique :
+
+````
+conf t
+interface e0/2                    ! port où est RED-01 (non fiable)
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict   ! (ou shutdown)
+ switchport port-security aging time 2
+end
+wr
+
+show port-security interface e0/2
+````
+
+Je relance macof et je vois des violations ``port-security`` et un compte de paquets bloqués (restrict) et possiblement un port down (shutdown).
+
+Autres mesures utiles (selon plate-forme Cisco) :
+
+* storm-control unicast pour limiter l’unknown-unicast
+
+* segmentation par VLAN, 802.1X / NAC pour contrôler qui se connecte
+
+* monitoring (SNMP/syslog) des anomalies sur les ports d’accès.

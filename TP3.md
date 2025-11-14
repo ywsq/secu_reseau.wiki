@@ -1,4 +1,8 @@
 # Configuration de base
+
+<img width="705" height="299" alt="image" src="https://github.com/user-attachments/assets/2e13f7e3-f6e4-44ee-855c-1ce4cac410f6" />
+
+
 R1
 ````
 conf t

@@ -145,3 +145,12 @@ Tous les ports d’accès restent non-trusted par défaut : leurs paquets ARP so
 * ip arp inspection vlan 1 : active DAI sur le VLAN 1.
 
 * ip arp inspection trust sur e3/3 : exempte l’uplink de l’inspection (trafic ARP "réseau").
+
+# Désactiver/réactiver l’interface liée à RED1 (ex. e0/2)
+````
+conf t
+ interface g0/2
+  shutdown
+  no shutdown
+end
+````

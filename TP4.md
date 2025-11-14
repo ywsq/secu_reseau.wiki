@@ -154,3 +154,11 @@ conf t
   no shutdown
 end
 ````
+
+Vérifier la connectivité de RED1
+
+Avec une IP statique 10.1.0.100/24, ses ARP risquent d’être dropés (car pas de binding DHCP), donc pings/accès échouent sur le switch :
+````
+show ip arp inspection statistics
+show ip arp inspection interfaces
+````

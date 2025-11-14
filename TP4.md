@@ -6,6 +6,7 @@
 R1 (DHCP légitime)
 ````
 conf t
+ hostname R1
  interface e0/0
   ip address 10.1.0.254 255.255.255.0
   no shut

@@ -84,3 +84,41 @@ ROGUE-01# show ip dhcp binding
 # Pourquoi les clients n’utilisent-ils plus ce DHCP ?
 
 Parce que DHCP Snooping autorise seuls les messages serveur reçus sur des ports "trusted". Ici, E3/3 (R1) est trusted, E0/3 (ROGUE-01) ne l’est pas, donc ses offres sont bloquées au niveau L2.
+
+# Libérer les baux sur R1 (utile après tests)
+````
+RT-01# clear ip dhcp binding *
+RT-01# show ip dhcp binding
+````
+
+<img width="974" height="144" alt="image" src="https://github.com/user-attachments/assets/a484f4b8-9ba8-48a2-a246-839a89ea51e4" />
+
+Je relance un bail sur PC1:
+````
+sudo ip addr flush dev ens3
+sudo netplan apply
+ip addr show dev ens3
+ip route
+````
+
+# Comment fonctionne la protection ?
+
+Le switch surveille les paquets DHCP DISCOVER/REQUEST depuis les ports non-trusted, mais n’autorise les réponses serveur (OFFER/ACK/NAK) que depuis les ports trusted. Il construit simultanément une binding table (IP - MAC - VLAN - port).
+
+# Rôle de no ip dhcp snooping information option
+
+Cette commande désactive l’insertion de l’option 82 (circuit-id/remote-id) par le switch. Certains serveurs DHCP "simples" refusent ou ignorent les paquets contenant cette option. on la retire pour éviter des interactions indésirables.
+
+# Rôle de ip dhcp snooping limit rate ?
+
+On limite le débit de requêtes DHCP par port d’accès afin de mitiger les floods/starvation (ex. Yersinia). Au-delà du seuil, les paquets sont dropés et un compteur est incrémenté.
+
+# Analyser show ip dhcp snooping et show ip dhcp snooping binding vlan 1
+
+* Le premier affiche l’état global, les ports trusted, les counters de drops.
+
+* Le second liste les bindings valides (IP, MAC, VLAN, interface) appris via DHCP.
+
+# Limites de DHCP Snooping
+
+La protection agit au moment du bail DHCP. Un hôte en IP statique contourne la partie "choix du serveur", d’où l’intérêt de coupler avec DAI ou IP Source Guard.

@@ -3,7 +3,7 @@
 <img width="842" height="472" alt="image" src="https://github.com/user-attachments/assets/fc7ca484-edef-4719-9c15-faaf0dce76e4" />
 
 
-RT-01 (DHCP légitime)
+R1 (DHCP légitime)
 ````
 conf t
  interface e0/0

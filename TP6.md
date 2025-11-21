@@ -1,5 +1,8 @@
 # Configuration de base
 
+<img width="684" height="275" alt="image" src="https://github.com/user-attachments/assets/82de26ee-3178-44c5-af89-c61cb342a819" />
+
+
 R1
 ````
 enable
